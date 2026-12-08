@@ -1,160 +1,124 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { X, ZoomIn } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { Stack } from '@astryxdesign/core/Stack';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { categories, quoteLink } from '../business';
+import { projects } from '../projects';
 
-/* ── CATEGORY CONFIG ─────────────────────────────────── */
-const CATEGORIES = [
-  { id: 'all',       label: 'Të Gjitha' },
-  { id: 'kitchens',  label: 'Kuzhina' },
-  { id: 'bedrooms',  label: 'Dhoma Gjumi' },
-  { id: 'wardrobes', label: 'Garderoba' },
-  { id: 'tvstands',  label: 'TV Stands' },
-  { id: 'misc',      label: 'Të Tjera' },
-];
+const filters = [{ id: 'all', label: 'Të gjitha' }, ...categories];
 
-/* ── PROJECT IMAGES  ─────────────────────────────────── */
-/*
-  Add real images here as the project grows!
-  src  → path relative to /public  (e.g. /img/kuzhina1.png)
-  cat  → must match a CATEGORIES id
-  label → short description shown on hover
-*/
-const ITEMS = [
-  { id: 1,  src: '/img/kuzhina1.png', cat: 'kitchens',  label: 'Kuzhinë Moderne' },
-  { id: 2,  src: '/img/rajana.jpg',   cat: 'bedrooms',  label: 'Dhomë Gjumi Rajana' },
-  { id: 3,  src: '/img/rajana2.jpg',  cat: 'bedrooms',  label: 'Dhomë Gjumi Rajana II' },
-  { id: 4,  src: '/img/puna3.png',    cat: 'misc',      label: 'Projekt Special' },
-  { id: 5,  src: '/img/omeri.jpg',    cat: 'wardrobes', label: 'Garderobë e Personalizuar' },
-  { id: 6,  src: '/img/culi3.jpg',    cat: 'misc',      label: 'Projekt i Posaçëm' },
-  { id: 7,  src: '/img/komoda2.jpg',  cat: 'tvstands',  label: 'TV Stand & Komoda' },
-  { id: 8,  src: '/img/bg.jpg',       cat: 'misc',      label: 'Interior Design' },
-];
 
-/* ── LIGHTBOX ─────────────────────────────────────────── */
-function Lightbox({ item, onClose }) {
-  const handleKey = useCallback((e) => { if (e.key === 'Escape') onClose(); }, [onClose]);
+function ProjectDialog({ project, onClose }) {
+  const dialog = useRef(null);
+  const [index, setIndex] = useState(0);
+  const count = project.photos.length;
+
   useEffect(() => {
-    window.addEventListener('keydown', handleKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = '';
-    };
-  }, [handleKey]);
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
 
-  return (
-    <div className="lightbox" onClick={onClose}>
-      <img
-        className="lightbox-img"
-        src={item.src}
-        alt={item.label}
-        onClick={(e) => e.stopPropagation()}
-      />
-      <button className="lightbox-close" onClick={onClose} aria-label="Close">
-        <X size={18} />
-      </button>
-    </div>
-  );
-}
-
-/* ── GALLERY ITEM ─────────────────────────────────────── */
-function GalleryItem({ item, onClick }) {
-  return (
-    <div className="gallery-item" onClick={() => onClick(item)}>
-      <img src={item.src} alt={item.label} loading="lazy" />
-      <div className="gallery-overlay">
-        <span className="gallery-item-label">{item.label}</span>
-        <ZoomIn size={18} color="#fff" style={{ marginLeft: 'auto' }} />
-      </div>
-    </div>
-  );
-}
-
-/* ── MAIN GALLERY PAGE ────────────────────────────────── */
-export default function Gallery() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const catParam = searchParams.get('cat') || 'all';
-
-  // Make sure catParam is a valid category
-  const activeCat = CATEGORIES.find((c) => c.id === catParam) ? catParam : 'all';
-
-  const [lightbox, setLightbox] = useState(null);
-
-  const filtered = activeCat === 'all'
-    ? ITEMS
-    : ITEMS.filter((i) => i.cat === activeCat);
-
-  function setCategory(id) {
-    if (id === 'all') setSearchParams({});
-    else setSearchParams({ cat: id });
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  function move(offset) {
+    setIndex((current) => (current + offset + count) % count);
   }
 
-  // Scroll-in fade for grid items
-  const gridRef = useRef(null);
-  useEffect(() => {
-    const items = gridRef.current?.querySelectorAll('.gallery-item') || [];
-    items.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s`;
-      requestAnimationFrame(() => {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      });
-    });
-  }, [filtered]);
+  function close() {
+    dialog.current.close();
+    onClose();
+  }
+
+  function handleKey(event) {
+    if (count < 2) return;
+    if (event.key === 'ArrowLeft') move(-1);
+    if (event.key === 'ArrowRight') move(1);
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      className="project-dialog"
+      aria-labelledby="project-title"
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+      onKeyDown={handleKey}
+    >
+      <Stack className="dialog-content" gap={2}>
+        <Stack className="dialog-header" direction="horizontal" align="center" justify="between" gap={2}>
+          <h2 id="project-title">{project.title}</h2>
+          <Button label="Mbyll projektin" icon={<X size={20} />} isIconOnly onClick={close} />
+        </Stack>
+        <img className="dialog-photo" src={project.photos[index]} alt={`${project.title}, pamja ${index + 1}`} />
+        <Stack className="dialog-actions" direction="horizontal" align="center" justify="end" wrap="wrap" gap={2}>
+          {count > 1 && (
+            <Stack className="photo-controls" direction="horizontal" align="center" gap={1}>
+              <Button label="Fotoja e mëparshme" icon={<ArrowLeft size={18} />} isIconOnly onClick={() => move(-1)} />
+              <output aria-live="polite">{index + 1} / {count}</output>
+              <Button label="Fotoja tjetër" icon={<ArrowRight size={18} />} isIconOnly onClick={() => move(1)} />
+            </Stack>
+          )}
+          <Button href={quoteLink(project.title)} target="_blank" rel="noreferrer"
+            label="Kërko ofertë në WhatsApp" variant="primary" size="lg" />
+        </Stack>
+      </Stack>
+    </dialog>
+  );
+}
+
+export default function Gallery() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedCategory = searchParams.get('cat');
+  const active = filters.find(({ id }) => id === requestedCategory)?.id ?? 'all';
+  const results = active === 'all' ? projects : projects.filter(({ category }) => category === active);
+  const project = results.find(({ id }) => id === searchParams.get('project'));
+
+  function setProject(item) {
+    const next = new URLSearchParams(searchParams);
+    if (item) next.set('project', item.id);
+    else next.delete('project');
+    setSearchParams(next, { replace: true });
+  }
 
   return (
     <>
-      {/* Hero */}
-      <div className="gallery-hero">
-        <div className="container">
-          <p className="section-label" style={{ justifyContent: 'center' }}>Puna Jonë</p>
-          <h1>Galeria e Projekteve</h1>
-          <p>
-            Zbuloni koleksionin tonë të projekteve — nga kuzhinat moderne deri te dhoma gjumi elegante,
-            çdo mobilje reflekton pasionin tonë për dizajn cilësor.
-          </p>
-        </div>
-      </div>
-
-      {/* Filter Tabs */}
-      <div className="gallery-filter">
-        <div className="container">
-          <div className="filter-tabs">
-            {CATEGORIES.map(({ id, label }) => (
-              <button
-                key={id}
-                className={`filter-tab ${activeCat === id ? 'active' : ''}`}
-                onClick={() => setCategory(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Grid */}
-      <section className="gallery-grid-section">
-        <div className="container">
-          {filtered.length === 0 ? (
-            <div className="gallery-empty">
-              <p>Nuk ka projekte në këtë kategori aktualisht.</p>
-            </div>
-          ) : (
-            <div className="gallery-grid" ref={gridRef}>
-              {filtered.map((item) => (
-                <GalleryItem key={item.id} item={item} onClick={setLightbox} />
-              ))}
-            </div>
-          )}
-        </div>
+      <section className="gallery-hero" aria-labelledby="gallery-title">
+        <Stack className="shell page-heading" gap={2}>
+          <h1 id="gallery-title">Projektet tona</h1>
+          <p className="page-description">Kuzhina, garderoba, dhoma gjumi dhe mobilje për TV, të punuara me porosi.</p>
+        </Stack>
       </section>
-
-      {/* Lightbox */}
-      {lightbox && <Lightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      <section className="shell gallery" aria-label="Rezultatet e projekteve">
+        <Stack className="gallery-toolbar" direction="horizontal" align="center" justify="between" wrap="wrap" gap={2}>
+          <Stack className="filters" role="group" aria-label="Filtro projektet sipas kategorisë"
+            direction="horizontal" gap={1} wrap="wrap">
+            {filters.map(({ id, label }) => (
+              <ToggleButton key={id} label={label} isPressed={id === active}
+                onClick={() => setSearchParams(id === 'all' ? {} : { cat: id })} />
+            ))}
+          </Stack>
+          <output className="result-count" aria-live="polite">{results.length} {results.length === 1 ? 'projekt' : 'projekte'}</output>
+        </Stack>
+        <ul className="project-grid" data-category={active}>
+          {results.map((item, index) => (
+            <li key={item.id}>
+              <button className="project-card" type="button"
+                aria-haspopup="dialog" onClick={() => setProject(item)}>
+                <img src={item.cover ?? item.photos[0]}
+                  srcSet={item.cover ? `${item.cover} 533w, ${item.photos[0]} ${item.width ?? 1680}w` : undefined}
+                  sizes={item.cover ? '(max-width: 35rem) 90vw, (max-width: 90rem) 44vw, 642px' : undefined}
+                  alt="" loading={index < 2 ? 'eager' : 'lazy'} decoding={index < 2 ? 'auto' : 'async'} />
+                <Stack as="span" className="card-caption" direction="horizontal" align="center" justify="between" gap={1}>
+                  <strong>{item.title}</strong>
+                  {item.photos.length > 1 && <small>{item.photos.length} foto</small>}
+                </Stack>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {project && <ProjectDialog key={project.id} project={project} onClose={() => setProject(null)} />}
+      </section>
     </>
   );
 }

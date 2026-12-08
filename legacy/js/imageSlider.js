@@ -6,7 +6,6 @@ const images = [
 ];
 
 let currentIndex = 0;
-let currentImageIndex = 0;
 
 function createSlider() {
   const slider = document.getElementById('imageSlider');
@@ -30,7 +29,6 @@ function createSlider() {
     // Add click event for lightbox
     slide.addEventListener('click', (e) => {
       if (!e.target.closest('button')) {
-        currentImageIndex = index;
         showLightbox(index);
       }
     });

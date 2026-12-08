@@ -1,0 +1,85 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "photographic portfolio",
+  "theme": "Troi logo palette",
+  "axes": "light/roman-serif/warm",
+  "hero": "poster",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "existing Troi installation photography",
+  "photos": [
+   "/img/bg.jpg",
+   "/img/web/rajana.jpg",
+   "/img/web/rajana2.jpg",
+   "/img/web/puna3.jpg"
+  ],
+  "entry": "src/pages/Home.jsx",
+  "fingerprint": [
+   "photographic portfolio",
+   "poster",
+   "slab",
+   "letter close",
+   "four categories and one project study",
+   "Troi originals"
+  ],
+  "sections": [
+   "installation hero",
+   "project categories",
+   "Rajana study",
+   "process",
+   "enquiry",
+   "footer"
+  ],
+  "signature": "An installed bedroom as the opening photograph, followed by a closer look at Rajana",
+  "waived": [
+   "39b",
+   "83"
+  ],
+  "prompt": "Refine Troi using inspiration from modern luxury custom furniture studios",
+  "date": "2026-12-08"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "photographic portfolio",
+  "theme": "atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "poster",
+  "nav": "slab",
+  "footer": "letter close",
+  "imagery": "existing Troi installation photography",
+  "photos": [
+   "/img/bg.jpg",
+   "/img/web/kuzhina1.jpg",
+   "/img/web/puna3.jpg"
+  ],
+  "entry": "src/pages/Home.jsx",
+  "fingerprint": [
+   "photographic portfolio",
+   "poster",
+   "slab",
+   "letter close",
+   "category index",
+   "existing Troi photography"
+  ],
+  "sections": [
+   "panoramic hero",
+   "projects",
+   "process",
+   "enquiry",
+   "footer"
+  ],
+  "signature": "Full-width photo of Troi’s installed bedroom",
+  "waived": [
+   "39b",
+   "59",
+   "83"
+  ],
+  "prompt": "Refine the UI of the existing Troi Furniture website with Hallmark and Astryx",
+  "date": "2026-12-08"
+ }
+]
