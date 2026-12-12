@@ -102,7 +102,7 @@ export default function Gallery() {
         </Stack>
         <ul className="project-grid" data-category={active}>
           {results.map((item, index) => (
-            <li key={item.id}>
+            <li key={item.id} data-scroll-reveal="">
               <button className="project-card" type="button"
                 aria-haspopup="dialog" onClick={() => setProject(item)}>
                 <img src={item.cover ?? item.photos[0]}

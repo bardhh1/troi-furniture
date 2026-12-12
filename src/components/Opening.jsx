@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Stack } from '@astryxdesign/core/Stack';
 
-const sessionKey = 'troi-opening-seen';
+const sessionKey = 'troi-opening-v2-seen';
 const reducedMotion = '(prefers-reduced-motion: reduce)';
 
 function shouldOpen() {
@@ -51,8 +51,8 @@ export default function Opening() {
       if (event.target === event.currentTarget && event.animationName === 'opening-exit') setOpen(false);
     }}>
       <Stack className="opening-signature" aria-hidden="true" align="center">
-        <Stack className="opening-mark" />
-        <p>Troi Furniture</p>
+        <img className="opening-mark" src="/img/concept/troi-symbol.png" width="332" height="256" alt="" />
+        <img className="opening-wordmark" src="/img/concept/troi-wordmark.png" width="628" height="132" alt="" />
       </Stack>
       <Button className="opening-skip" label="Anashkalo hyrjen" variant="ghost" onClick={() => {
         setOpen(false);

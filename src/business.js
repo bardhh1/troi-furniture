@@ -1,6 +1,7 @@
 export const phone = { label: '+383 48 884 220', href: 'tel:+38348884220' };
+export const phones = [phone, { label: '+383 45 259 373', href: 'tel:+38345259373' }];
 export const whatsapp = 'https://wa.me/38348884220';
-export const address = 'Rruga Agim Ramadani, Ferizaj, Kosovë';
+export const address = 'Rr. Agim Ramadani, Ferizaj, Kosovë';
 export const directions = 'https://maps.app.goo.gl/xc8qwDexQEGodsi78';
 
 export const categories = [

@@ -1,8 +1,5 @@
 .site-opening {
-  --opening-duration: 1500ms;
-  --opening-door-delay: 740ms;
-  --opening-door-duration: 730ms;
-  --opening-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --opening-ease: cubic-bezier(0.66, 0, 0.22, 1);
   position: fixed;
   z-index: 12;
   inset: 0;
@@ -10,85 +7,50 @@
   place-items: center;
   overflow: clip;
   color: var(--color-troi-on-dark);
-  animation: opening-exit var(--opening-duration) step-end both;
-}
-
-.site-opening::before, .site-opening::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  width: 50%;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 1.125rem, var(--color-troi-light-soft) 1.125rem calc(1.125rem + var(--rule)), transparent calc(1.125rem + var(--rule)) 1.25rem),
-    radial-gradient(ellipse at var(--opening-seam-side) 46%, var(--color-troi-light-warm), transparent 65%),
-    var(--color-troi-dark);
-  animation: var(--opening-door) var(--opening-door-duration) var(--opening-ease) var(--opening-door-delay) both;
-}
-.site-opening::before {
-  --opening-seam-side: right;
-  --opening-door: opening-left;
-  inset-inline-start: 0;
-  border-inline-end: var(--rule) solid var(--color-troi-frame);
-}
-.site-opening::after {
-  --opening-seam-side: left;
-  --opening-door: opening-right;
-  inset-inline-end: 0;
+  background: radial-gradient(ellipse at 50% 42%, var(--color-troi-light-warm), transparent 65%), var(--color-troi-dark);
+  animation: opening-exit 1120ms var(--opening-ease) both;
 }
 
 .opening-signature {
-  z-index: 1;
-  gap: var(--space-md);
-  animation: opening-signature 310ms ease-out var(--opening-door-delay) forwards;
+  gap: var(--space-lg);
+  animation: opening-signature-out 270ms ease-in 610ms both;
 }
+.opening-mark, .opening-wordmark { height: auto; }
 .opening-mark {
-  position: relative;
-  width: clamp(6.25rem, 14vmin, 8rem);
-  aspect-ratio: 557 / 440;
+  width: clamp(4.5rem, 13vmin, 6.5rem);
+  animation: opening-brand-in 440ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.opening-mark::before, .opening-mark::after {
+.opening-wordmark {
+  width: clamp(12rem, 32vmin, 17.5rem);
+  animation: opening-brand-in 440ms cubic-bezier(0.2, 0.7, 0.2, 1) 85ms both;
+}
+.opening-signature::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: url('/img/logo_no_bg_tiny.png') center / contain no-repeat;
-  animation: opening-join 540ms var(--opening-ease) both;
-}
-.opening-mark::before {
-  --opening-offset: -0.65rem;
-  clip-path: polygon(0 0, 100% 0, 100% 28%, 53% 28%, 34% 65%, 0 65%);
-}
-.opening-mark::after {
-  --opening-offset: 0.65rem;
-  clip-path: polygon(56% 32%, 87% 32%, 87% 100%, 36% 100%, 36% 68%);
-  animation-delay: 70ms;
-}
-.opening-signature p {
-  color: var(--color-troi-on-dark);
-  font: 400 clamp(1.75rem, 5vmin, 2.6rem)/1.1 var(--font-troi-display);
-  animation: opening-join 420ms ease-out 140ms both;
-  --opening-offset: 0;
+  inline-size: var(--space-xl);
+  block-size: var(--rule);
+  background: var(--color-accent);
+  animation: opening-line 440ms ease-out 125ms both;
 }
 .site-opening .opening-skip {
-  z-index: 1;
   position: absolute;
   inset-block-end: max(var(--space-lg), env(safe-area-inset-bottom));
   inset-inline-end: var(--gutter);
   color: var(--color-troi-on-dark);
   box-shadow: inset 0 0 0 var(--rule) var(--color-troi-dark-rule);
-  animation: opening-signature 310ms ease-out var(--opening-door-delay) forwards;
 }
+.site-opening .opening-skip:hover { background: var(--color-troi-dark-raised); }
 .site-opening .opening-skip:focus-visible { outline-color: var(--color-accent); }
 
-@keyframes opening-join {
-  from { opacity: 0; transform: translateY(var(--opening-offset)); }
-  to { opacity: 1; transform: none; }
+@keyframes opening-brand-in {
+  from { opacity: 0; translate: 0 var(--space-xs); }
+  to { opacity: 1; translate: none; }
 }
-@keyframes opening-signature {
-  to { opacity: 0; transform: translateY(calc(-1 * var(--space-xs))); }
+@keyframes opening-line { from { scale: 0 1; } }
+@keyframes opening-signature-out { to { opacity: 0; translate: 0 calc(-1 * var(--space-xs)); } }
+@keyframes opening-exit {
+  0%, 57% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 100%); }
 }
-@keyframes opening-left { to { transform: translateX(-100%); } }
-@keyframes opening-right { to { transform: translateX(100%); } }
-@keyframes opening-exit { to { visibility: hidden; } }
 
 @media (prefers-reduced-motion: reduce) {
   .site-opening { display: none; }
