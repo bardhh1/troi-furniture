@@ -1,64 +1,96 @@
+import { Link, useParams } from 'react-router-dom';
 import { Stack } from '@astryxdesign/core/Stack';
-import { Link } from 'react-router-dom';
+import StudioIcon from '../components/StudioIcon';
+import { Photo, Action, Card } from '../components/SiteSections';
 import { furniture } from '../catalog';
-import { PageIntro, StartProject } from '../components/SiteSections';
-
-const palettes = [
-  ['light', 'E çelët dhe natyrale', 'Lis i çelët · Rërë · Ar i krehur'],
-  ['warm', 'E ngrohtë dhe e thellë', 'Arrë · Gur krem · Bronz'],
-  ['modern', 'E pastër dhe moderne', 'Gri guri · E bardhë e ngrohtë · Grafit'],
-];
 
 export default function Furniture() {
+  const { slug } = useParams();
+  const item = furniture.find((row) => row.slug === slug);
+  if (item) return <Detail item={item} />;
   return (
     <>
-      <PageIntro label="Mobiljet" title="Sipas hapësirës sate.">
-        Zgjidh çfarë të duhet për shtëpinë. Përmasat, materialet dhe organizimin i vendosim bashkë.
-      </PageIntro>
-      <section className="shell furniture-rows" aria-label="Llojet e mobiljeve">
-        {furniture.map(({ id, category, name, image, alt, description }) => (
-          <Stack as="article" className="furniture-row" id={id} key={id}>
-            <Link to={`/gallery?cat=${category}`} aria-label={`Shiko projektet për ${name.toLowerCase()}`} data-scroll-reveal="">
-              <img src={image} alt={alt} loading="lazy" decoding="async" />
-            </Link>
-            <Stack className="furniture-copy" data-scroll-reveal="">
-              <h2>{name}</h2>
-              <p>{description}</p>
-            </Stack>
+      <section className="page-lead">
+        <h1>
+          Mobiljet<em>.</em>
+        </h1>
+        <p>
+          Zgjidhni hapësirën që po arredoni. Çdo mobilje e përshtatim me përmasat, materialet dhe
+          mënyrën si e përdorni.
+        </p>
+      </section>
+      <section className="collection" aria-label="Kategoritë">
+        <Link id="kuzhina" to="/mobiljet/kuzhina" className="collection-hero">
+          <Stack className="collection-caption">
+            <strong>Kuzhina</strong>
+            <i>
+              <StudioIcon size={22} />
+            </i>
+          </Stack>
+        </Link>
+        {[furniture.slice(1, 3), furniture.slice(3)].map((row) => (
+          <Stack className="card-row" key={row[0].slug}>
+            {row.map((obj) => (
+              <Card key={obj.slug} {...obj} id={obj.slug} to={'/mobiljet/' + obj.slug} />
+            ))}
           </Stack>
         ))}
       </section>
-      <section className="surface-muted" aria-label="Mobilje të tjera me porosi">
-        <Stack className="shell other-furniture" direction="horizontal" justify="between">
-          <Stack>
-            <h2><Link to="/gallery?cat=tvstands">Komoda TV</Link></h2>
-            <p>Ruajtje për pajisjet dhe kabllot.</p>
-          </Stack>
-          <Stack>
-            <h2>Paradhoma</h2>
-            <p>Hapësirë për këpucë, pallto dhe gjëra të përditshme.</p>
+    </>
+  );
+}
+function Detail({ item }) {
+  const kitchen = item.slug === 'kuzhina';
+  return (
+    <>
+      <section data-category={item.slug} className={'detail' + (kitchen ? '' : ' standard-detail')}>
+        <Link to="/mobiljet" className="back-link">
+          <StudioIcon name="left" size={18} />
+          <b>Të gjitha mobiljet</b>
+        </Link>
+        <Stack className="detail-layout">
+          <Photo className="detail-photo" src={item.image} alt={item.title.join(' ')} />
+          <Stack className="detail-copy">
+            <h1>
+              {item.title[0]} <em>{item.title[1]}</em>
+            </h1>
+            <p>{item.description}</p>
+            <Stack className="tones">
+              <small>TONET</small>
+              <Stack className="tone-list">
+                {item.tones.map(([name, color]) => (
+                  <Stack className="tone" key={name}>
+                    <i style={{ backgroundColor: color }} />
+                    <b>{name}</b>
+                  </Stack>
+                ))}
+              </Stack>
+            </Stack>
+            <Action to={'/contact?lloji=' + encodeURIComponent(item.label) + '#oferta'} pill>
+              Kërko ofertë
+            </Action>
           </Stack>
         </Stack>
       </section>
-      <section className="materials-section" aria-labelledby="materials-title">
-        <Stack className="shell materials-inner">
-          <Stack className="section-title" data-scroll-reveal="">
-            <p className="overline">Ide për kombinime</p>
-            <h2 id="materials-title">Materiale që shkojnë bashkë.</h2>
-            <p>Tri paleta orientuese për të nisur bisedën rreth projektit tënd.</p>
+      {kitchen && (
+        <section className="related">
+          <h2>
+            Kuzhina <em>të tjera</em>
+          </h2>
+          <Stack className="card-row">
+            <Card
+              image="/img/concept/kitchen.jpg"
+              label="Në tone të çelëta"
+              to="/gallery?cat=kitchens&project=kuzhine-tone-te-celeta"
+            />
+            <Card
+              image="/img/concept/hero.jpg"
+              label="Në dru të errët"
+              to="/gallery?cat=kitchens&project=kuzhine-dru-i-erret"
+            />
           </Stack>
-          <ul className="materials-grid">
-            {palettes.map(([key, title, description]) => (
-              <li key={key} data-scroll-reveal="">
-                <Stack className={`material-swatch swatch-${key}`} aria-hidden="true" />
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ul>
-        </Stack>
-      </section>
-      <StartProject />
+        </section>
+      )}
     </>
   );
 }

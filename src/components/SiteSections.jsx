@@ -1,43 +1,58 @@
-import { Button } from '@astryxdesign/core/Button';
 import { Stack } from '@astryxdesign/core/Stack';
-import { ArrowUpRight } from 'lucide-react';
+import StudioIcon from './StudioIcon';
 import { Link } from 'react-router-dom';
+import { directions, phone } from '../business';
 
-export function Logo() {
+export function Logo({ footer = false }) {
   return (
-    <Link className="brand" to="/" aria-label="Troi Furniture, kryefaqja">
-      <img className="brand-symbol" src="/img/concept/troi-symbol.png" width="332" height="256" alt="" />
-      <img className="brand-wordmark" src="/img/concept/troi-wordmark.png" width="628" height="132" alt="" />
+    <Link
+      className={footer ? 'footer-logo' : 'mast-logo'}
+      to="/"
+      aria-label="Troi Furniture, kryefaqja"
+    />
+  );
+}
+
+export function Action({ children, to, href, pill, icon }) {
+  const Tag = href ? 'a' : Link;
+  return (
+    <Tag {...(href ? { href } : { to })} className={pill ? 'pill' : 'text-action'}>
+      <b>{children}</b>
+      <StudioIcon name={icon} />
+    </Tag>
+  );
+}
+
+export function ContactLinks({ className }) {
+  return (
+    <Stack className={className}>
+      <Action href={phone.href}>Na telefononi</Action>
+      <Action href={directions}>Hap hartën</Action>
+    </Stack>
+  );
+}
+
+// Use the same cover positioning and pixel rounding as Paper’s photo layers.
+export function Photo({ src, alt, className }) {
+  return (
+    <figure
+      className={className}
+      role={alt ? 'img' : undefined}
+      aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
+      style={{ backgroundImage: 'url(' + src + ')' }}
+    />
+  );
+}
+
+export function Card({ label, image, to, id }) {
+  return (
+    <Link className="card" to={to} id={id} data-scroll-reveal="">
+      <Photo src={image} />
+      <Stack className="card-caption-new">
+        <strong>{label}</strong>
+        <StudioIcon size={26} />
+      </Stack>
     </Link>
-  );
-}
-
-export function Cta({ label, to, tone = 'gold', className = '' }) {
-  return (
-    <Button as={Link} href={to} variant="primary" label={label} className={`site-cta cta-${tone} ${className}`}
-      endContent={<ArrowUpRight size={14} aria-hidden="true" />} />
-  );
-}
-
-export function PageIntro({ label, title, children }) {
-  return (
-    <section className="page-intro dark-surface" aria-labelledby="page-title">
-      <Stack className="shell page-intro-content">
-        <p className="overline">{label}</p>
-        <h1 id="page-title">{title}</h1>
-        <p className="intro-description">{children}</p>
-      </Stack>
-    </section>
-  );
-}
-
-export function StartProject() {
-  return (
-    <section className="start-project" aria-labelledby="start-project-title">
-      <Stack className="shell start-project-inner" direction="horizontal" align="center" justify="between" data-scroll-reveal="">
-        <h2 id="start-project-title">Ta nisim projektin tënd.</h2>
-        <Cta tone="dark" to="/contact" label="Kontakto Troi Furniture" />
-      </Stack>
-    </section>
   );
 }

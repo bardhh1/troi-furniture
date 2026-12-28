@@ -1,62 +1,80 @@
+import { useState } from 'react';
 import { Stack } from '@astryxdesign/core/Stack';
-import { Link } from 'react-router-dom';
-import { Cta, StartProject } from '../components/SiteSections';
-import { furniture, processSteps } from '../catalog';
+import StudioIcon from '../components/StudioIcon';
+import { Action, Card } from '../components/SiteSections';
+import { furniture } from '../catalog';
 
 export default function Home() {
+  const [slide, setSlide] = useState(0);
+  const item = furniture[slide];
+  function move(offset) {
+    setSlide((current) => (current + offset + furniture.length) % furniture.length);
+  }
   return (
     <>
-      <section className="home-hero dark-surface" aria-labelledby="home-title">
-        <img className="hero-image" src="/img/concept/hero.jpg" width="1920" height="1282"
-          alt="" fetchPriority="high" />
-        <Stack className="shell hero-content" align="start" justify="end">
-          <Stack className="hero-copy" align="start">
-            <p className="overline">Mobilje me porosi në Ferizaj</p>
-            <h1 id="home-title">E jotja në<br />çdo detaj.</h1>
-            <p className="hero-description">Dizajnojmë dhe punojmë mobilje sipas hapësirës, stilit dhe mënyrës si jeton.</p>
-          </Stack>
-          <Cta className="hero-cta" to="/contact" label="Bisedo për projektin" />
+      <section className="home-lead">
+        <h1>
+          Përditë, <em>për vite.</em>
+        </h1>
+        <Stack className="home-intro-copy">
+          <p>Mobilje me porosi, të punuara në Ferizaj sipas përmasave të shtëpisë suaj.</p>
+          <Action to="/#mobiljet" icon="down">
+            Shfleto mobiljet
+          </Action>
         </Stack>
       </section>
-      <section className="home-furniture" aria-labelledby="home-furniture-title">
-        <Stack className="shell home-section">
-          <Stack className="section-title" data-scroll-reveal="">
-            <p className="overline">Mobiljet</p>
-            <h2 id="home-furniture-title">Mobilje sipas masës.</h2>
+      <section
+        className="showcase"
+        aria-label="Mobiljet e përzgjedhura"
+        style={{ backgroundImage: 'url(' + item.image + ')' }}
+      >
+        <Stack className="slide-tools">
+          <Stack className="slide-count" aria-live="polite">
+            <small>{(slide + 1).toString().padStart(2, '0')}</small>
+            <i className="slide-track">
+              <i style={{ width: (slide + 1) * 20 + '%' }} />
+            </i>
+            <small>05</small>
+            <b className="slide-name">{item.title.join(' ')}</b>
           </Stack>
-          <ul className="home-categories">
-            {furniture.map(({ id, name, image, alt, summary }) => (
-              <li key={id} data-scroll-reveal="">
-                <Link className="home-category" to={`/mobiljet#${id}`}>
-                  <img src={image} alt={alt} loading="lazy" decoding="async" />
-                  <Stack className="home-category-copy">
-                    <h3>{name}</h3>
-                    <p>{summary}</p>
-                  </Stack>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <Stack className="slide-controls">
+            <button aria-label="Mobilja e mëparshme" onClick={() => move(-1)}>
+              <StudioIcon name="left" size={20} />
+            </button>
+            <button aria-label="Mobilja tjetër" onClick={() => move(1)}>
+              <StudioIcon name="right" size={20} />
+            </button>
+          </Stack>
         </Stack>
       </section>
-      <section className="home-process surface-muted" aria-labelledby="home-process-title">
-        <Stack className="shell home-section">
-          <Stack className="section-title" data-scroll-reveal="">
-            <p className="overline"><Link to="/procesi">Procesi</Link></p>
-            <h2 id="home-process-title">Nga telefonata te oferta.</h2>
-          </Stack>
-          <ol className="home-steps">
-            {processSteps.map(([title, description], index) => (
-              <li key={title} data-scroll-reveal="">
-                <p className="overline" aria-hidden="true">0{index + 1}</p>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="featured" id="mobiljet">
+        <Stack className="section-head">
+          <h2>
+            Në <em>shtëpi.</em>
+          </h2>
+          <Action to="/mobiljet">Të gjitha mobiljet</Action>
+        </Stack>
+        <Stack className="card-row">
+          {furniture.slice(1, 3).map((obj) => (
+            <Card key={obj.slug} {...obj} to={'/mobiljet/' + obj.slug} />
+          ))}
+        </Stack>
+        <Action to="/mobiljet">Të gjitha mobiljet</Action>
+      </section>
+      <section className="workshop">
+        <img src="/img/concept/workshop.avif" alt="Punishtja e mobiljeve" loading="lazy" />
+        <Stack className="workshop-copy">
+          <small>PROCESI</small>
+          <h2>
+            Nga ideja <em>te oferta.</em>
+          </h2>
+          <p>
+            Në punishten tonë në Ferizaj zgjedhim bashkë materialet dhe ngjyrat. Pastaj vijmë te ju
+            për matjet dhe përgatisim ofertën.
+          </p>
+          <Action to="/procesi">Si punojmë</Action>
         </Stack>
       </section>
-      <StartProject />
     </>
   );
 }

@@ -1,0 +1,90 @@
+@import './studio-layout.css';
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/instrument-serif.ttf') format('truetype'); }
+@font-face { font-family: 'Instrument Serif'; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/instrument-serif-italic.ttf') format('truetype'); }
+
+.concept { width: min(100%, 90rem); margin-inline: auto; gap: 0; overflow: clip; background: var(--color-studio-canvas); color: var(--color-studio-ink); }
+body:has(.concept), body [data-astryx-theme='troi']:has(.concept) { background: var(--color-studio-canvas); }
+.concept [hidden] { display: none; }
+.concept img { object-fit: cover; }
+.concept :is(.mast-logo,.footer-logo)::before { content: ''; background-image: url('/img/concept/troi-symbol.png'); }
+.concept :is(.mast-logo,.footer-logo)::after { content: ''; background-image: url('/img/concept/troi-wordmark.png'); }
+.concept .pill { min-height: 2.75rem; white-space: nowrap; background-color: var(--color-studio-ink); color: var(--color-studio-ivory); }
+.concept .pill b { color: inherit; }
+.concept .footer-offer .pill { color: var(--color-studio-ink); }
+.concept :is(.pill,.text-action,.back-link,.slide-controls button,.attachment,.option-row,.question button,.field button,.menu-toggle) { cursor: pointer; }
+.concept :is(.text-action,.pill,.menu-row):hover { opacity: .8; }
+.concept .primary-links a.active,.concept .menu-row.active b { color: var(--color-studio-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: .38em; }
+.concept .slide-controls button,.concept .collection-caption i { color: var(--color-studio-ivory); }
+.concept .footer-links { color: var(--color-studio-ivory); }
+.concept .collection-hero { background-image: url('/img/concept/island.jpg'); }
+.concept .step-list,.concept .option-list { padding: 0; margin: 0; list-style: none; }
+.concept .option-list { border: 0; }
+.concept .option-row input {
+  appearance: none;
+  cursor: pointer;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: var(--rule) solid var(--color-studio-radio);
+  padding: .1875rem;
+}
+.concept .option-row input:checked { background: var(--color-studio-ink) content-box; }
+@media (forced-colors: active) {
+  .concept .option-row input { appearance: auto; }
+}
+.concept .field :is(input,textarea,button) { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; border-radius: 0; text-align: start; color: var(--color-studio-ink); }
+.concept .field :is(input,textarea)::placeholder { opacity: 1; color: var(--color-studio-muted); }
+.concept .field button { display: flex; justify-content: space-between; align-items: center; }
+.concept .field button[data-placeholder] { color: var(--color-studio-muted); }
+.concept .field button svg { color: var(--color-studio-ink); }
+.concept .message-field textarea { resize: none; field-sizing: content; }
+.concept .attachment b { overflow-wrap: anywhere; }
+.concept .attachment svg { flex: none; }
+.concept .attachment { position: relative; width: fit-content; max-width: 100%; }
+.concept .attachment input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.concept .attachment:focus-within { outline: var(--rule) solid currentColor; }
+.concept .send-confirmation { gap: var(--space-md); align-items: start; }
+.concept .question button { text-align: left; }
+.concept .question svg { flex: none; }
+.concept .question button[aria-expanded="true"]::after {
+  content: '';
+  flex: none;
+  width: 1.0625rem;
+  height: var(--rule);
+  background: var(--color-studio-ink);
+}
+.concept :is(.menu-toggle,.mobile-menu,.featured > .text-action) { display: none; }
+.concept:has(.category-picker) .studio-footer { display: none; }
+.concept :is(.category-picker,.thanks) { margin-inline: auto; width: min(100%, 24.375rem); }
+.concept :is(.option-list, .option-row, .thanks figure) { width: 100%; }
+.concept .option-list { min-width: 0; }
+.concept .quote-slot { min-width: max-content; }
+.concept .enquiry, .concept .field { min-width: 0; }
+@media (max-width: 22rem) {
+  .concept .contact-links { gap: .75rem; }
+  .concept .tone-list { gap: .5rem; }
+}
+@media (max-width: 52.01rem) {
+  .concept :is(.primary-links,.quote-slot,.slide-name,.section-head .text-action,.contact-intro > figure) { display: none; }
+  .concept :is(.menu-toggle,.mobile-menu,.featured > .text-action) { display: flex; }
+  .concept:has(.mobile-menu) :is(main,.studio-footer) { display: none; }
+  .concept .showcase { width: calc(100% - 2.5rem); }
+  .concept :is(.home-intro-copy,.detail-layout,.related .card-row) { display: contents; }
+  .concept .step-copy { flex: 1; min-width: 0; }
+  .concept .mobile-menu>a:has(.menu-photo) { width: 100%; }
+  .concept .home-lead h1 { font-size: min(4.25rem, 17.44vw); }
+}
+.concept .compact-footer { padding-top: 0; }
+.concept .menu-row.active b { text-decoration: none; font-style: italic; }
+.concept .standard-detail .tone b { font-size: .875rem; line-height: 1.25rem; }
+@media (max-width: 52.01rem) {
+  .concept .standard-detail .detail-layout { display: flex; }
+  .concept .detail[data-category='dhoma-gjumi'] .detail-photo { height: 17.25rem; }
+}
+.concept .primary-links a.active { border-bottom: var(--rule) solid var(--color-studio-gold); text-decoration: none; }
+.concept .question + .question { border-top: 0; }
+.concept .slide-controls svg { width: 1.25rem; height: 1.25rem; }
+.concept .collection-caption svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 52.01rem) {
+  .concept .card-caption-new svg { width: 1.3125rem; height: 1.3125rem; }
+}

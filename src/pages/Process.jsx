@@ -1,46 +1,64 @@
+import { useState } from 'react';
 import { Stack } from '@astryxdesign/core/Stack';
+import StudioIcon from '../components/StudioIcon';
 import { processSteps } from '../catalog';
-import { PageIntro, StartProject } from '../components/SiteSections';
-
 const questions = [
-  ['Çfarë duhet të përgatis për takimin?', 'Nëse ke foto, një skicë ose përmasa orientuese, na i trego gjatë takimit. Flasim edhe për materialet dhe organizimin që preferon.'],
-  ['Kur e marr ofertën?', 'Ofertën e përgatisim pasi të marrim përmasat dhe të sqarojmë detajet e projektit.'],
-  ['Ku bëhen matjet?', 'Matjet i bëjmë në hapësirën ku do të vendosen mobiljet. Lokacionin dhe orarin i caktojmë bashkë.'],
+  [
+    'A duhet t’i kem matjet gati?',
+    'Jo. Nëse keni një skicë ose përmasa të përafërta, sillini në takim. Matjet e sakta i bëjmë ne në shtëpinë tuaj.',
+  ],
+  [
+    'A mund të sjell një fotografi si shembull?',
+    'Po. Sillni fotografitë në takim që të diskutojmë pamjen, materialet dhe detajet që ju pëlqejnë.',
+  ],
+  [
+    'Si caktohet çmimi i mobiljeve?',
+    'Pas matjeve dhe zgjedhjes së materialeve, përgatisim ofertën për projektin tuaj.',
+  ],
 ];
-
 export default function Process() {
+  const [active, setActive] = useState(0);
   return (
     <>
-      <PageIntro label="Si punojmë" title="Nga ideja te oferta.">
-        Çdo porosi fillon me një bisedë. Pastaj takohemi, i marrim matjet dhe e përgatisim ofertën për projektin tënd.
-      </PageIntro>
-      <section className="shell process-detail" aria-label="Hapat e procesit">
-        <ol className="process-steps">
-          {processSteps.map(([title, description], index) => (
-            <li key={title} data-scroll-reveal="">
-              <b className="step-number" aria-hidden="true">0{index + 1}</b>
+      <section className="page-lead">
+        <h1>
+          Si <em>punojmë.</em>
+        </h1>
+        <p>
+          Fillojmë me një telefonatë. Para se të japim çmimin, i zgjedhim materialet bashkë dhe e
+          masim hapësirën në vend.
+        </p>
+      </section>
+      <section className="steps">
+        <img src="/img/concept/workshop.avif" alt="Punishtja në Ferizaj" />
+        <ol className="step-list">
+          {processSteps.map(([title, body], i) => (
+            <li key={title} className="step">
+              <small>{(i + 1).toString().padStart(2, '0')}</small>
               <Stack className="step-copy">
                 <h2>{title}</h2>
-                <p>{description}</p>
+                <p>{body}</p>
               </Stack>
             </li>
           ))}
         </ol>
       </section>
-      <section className="surface-muted" aria-labelledby="faq-title">
-        <Stack className="shell faq-layout">
-          <h2 id="faq-title">Pyetje të shpeshta</h2>
-          <dl className="faq-list">
-            {questions.map(([question, answer]) => (
-              <Stack className="faq-item" key={question} data-scroll-reveal="">
-                <dt>{question}</dt>
-                <dd>{answer}</dd>
-              </Stack>
-            ))}
-          </dl>
+      <section className="faq">
+        <h2>
+          Pyetje të <em>shpeshta</em>
+        </h2>
+        <Stack className="questions">
+          {questions.map(([question, answer], i) => (
+            <section className="question" key={question}>
+              <button aria-expanded={active === i} onClick={() => setActive(active === i ? -1 : i)}>
+                <b>{question}</b>
+                {active !== i && <StudioIcon name="plus" size={20} />}
+              </button>
+              {active === i && <p>{answer}</p>}
+            </section>
+          ))}
         </Stack>
       </section>
-      <StartProject />
     </>
   );
 }

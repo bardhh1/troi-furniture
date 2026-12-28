@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { Stack } from '@astryxdesign/core/Stack';
+import Thanks from './pages/Thanks';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Opening from './components/Opening';
@@ -14,6 +16,7 @@ const pageTitles = {
   '/mobiljet': 'Mobiljet sipas masës | Troi Furniture',
   '/procesi': 'Si punojmë | Troi Furniture',
   '/gallery': 'Projektet e mobiljeve | Troi Furniture',
+  '/faleminderit': 'Faleminderit | Troi Furniture',
   '/contact': 'Kontakti dhe ofertat | Troi Furniture',
 };
 
@@ -59,13 +62,15 @@ function PageLayout() {
   }, [pathname, search]);
 
   return (
-    <>
+    <Stack className="concept">
       <a href="#main" className="skip-link">Kalo te përmbajtja</a>
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/mobiljet" element={<Furniture />} />
+          <Route path="/mobiljet/:slug" element={<Furniture />} />
+          <Route path="/faleminderit" element={<Thanks />} />
           <Route path="/procesi" element={<Process />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
@@ -73,7 +78,7 @@ function PageLayout() {
         </Routes>
       </main>
       <Footer />
-    </>
+    </Stack>
   );
 }
 

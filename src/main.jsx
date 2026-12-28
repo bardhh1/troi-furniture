@@ -6,6 +6,7 @@ import '@astryxdesign/core/astryx.css';
 import App from './App.jsx';
 import { troiTheme } from './troi-theme.js';
 import './index.css';
+import './studio.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
